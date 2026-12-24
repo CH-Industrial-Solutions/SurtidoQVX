@@ -1,0 +1,17 @@
+LICENCIAS DE TERCEROS — QORVEX SURTIDO (v1.12.0)
+=================================================
+
+1. qrcode-generator 1.4.4 (Kazuhiko Arase)
+   Uso: generar los codigos QR de las etiquetas.
+   Licencia: MIT. Incluida en el programa; su aviso de copyright se conserva en el codigo.
+
+2. Inter (fuente tipografica) — © The Inter Project Authors (Rasmus Andersson)
+   Uso: tipografia de la interfaz. Incluida en el programa (index.html).
+   Licencia: SIL Open Font License 1.1 — https://openfontlicense.org
+
+3. SheetJS (xlsx) — Apache License 2.0 (© SheetJS LLC)
+   Citado como referencia. Esta version NO incluye este componente en el programa.
+   Texto completo de la licencia: LICENSE-xlsx-js-style.txt (incluido en el paquete fuente).
+
+No se usan imagenes ni servicios externos de terceros en el programa.
+Todo lo demas es obra original de CH Industrial Solutions.

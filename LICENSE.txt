@@ -1,13 +1,20 @@
-QORVEX Surtido - Licencia de uso
-Versión 1.6.0 · © 2026 Ing. Carlos Alberto Hernández Hernández. Todos los derechos reservados.
+QORVEX Surtido — LICENCIA DE USO
+Copyright (c) 2026 CH Industrial Solutions
+Titular: Ing. Carlos Alberto Hernández Hernández
+Contacto: charliealberth290116@outlook.es · 81 1537 7033 · General Escobedo, Nuevo León, México
 
-Software propietario. Este código fuente se entrega solo para el titular de los derechos
-o para quien él autorice por escrito. No se concede permiso para copiar, modificar,
-distribuir, sublicenciar ni usar el software o su código fuente fuera de dicha autorización.
+Todos los derechos reservados.
 
-Componentes de terceros
-- qrcode-generator 1.4.4 (lib/package/qrcode.js), Copyright (c) 2009 Kazuhiko Arase,
-  licencia MIT: http://www.opensource.org/licenses/mit-license.php
-  El aviso de copyright y de licencia se conserva en el archivo.
+Este software, su código fuente, diseño, documentación, nombre y logotipos son propiedad de
+CH Industrial Solutions y están protegidos por la Ley Federal del Derecho de Autor y la Ley Federal
+de Protección a la Propiedad Industrial de México.
 
-Aviso legal completo: consultar la pantalla "Aviso legal y condiciones de uso" de la aplicación.
+Se otorga a la organización usuaria una licencia de uso NO exclusiva e intransferible, limitada a su
+operación interna. Queda prohibido, sin autorización previa y por escrito del titular: copiar,
+modificar, adaptar, traducir, distribuir, vender, arrendar, sublicenciar, publicar o crear obras
+derivadas del software o de su código, total o parcialmente.
+
+El software se entrega "tal cual", sin garantías de ningún tipo. Ver el Aviso legal dentro del
+programa para los términos de uso, privacidad, seguridad y responsabilidades.
+
+Componentes de terceros: ver TERCEROS.txt (qrcode-generator, Inter, SheetJS).

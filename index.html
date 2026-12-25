@@ -70,7 +70,7 @@ input[type=file]{padding:6px;min-height:0}
 .btn.take{background:#F59E0B;border-color:#F59E0B;color:#2A1A00}.btn.take:hover{background:#FBB424;border-color:#FBB424}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 
-/* ---------- acceso · mismo diseño que QORVEX Motor (v1.12.1) ----------
+/* ---------- acceso · mismo diseño que QORVEX Manager (v1.12.1) ----------
    Foto del almacén a la izquierda (55 %), tarjeta a la derecha con el logo QORVEX y
    el deslizador Iniciar sesión / Registrarse. Sigue el tema claro / oscuro. */
 .qxl-page{position:fixed;inset:0;z-index:50;display:grid;grid-template-columns:55% 45%;align-items:safe center;overflow:auto;
@@ -181,11 +181,11 @@ html[data-theme=dark] .qxl-page::before{background-image:url("img/almacen-oscuro
 .side.mini .colap{align-self:center}
 .side.mini .sidelogo .qxlogo{max-height:44px}
 .side.mini .usr .out{font-size:0;padding:9px 0}.side.mini .usr .out::before{content:"⏻";font-size:15px}
-/* V 1.12.1: menú contraído muestra solo la Q (como QORVEX Motor) */
+/* V 1.12.1: menú contraído muestra solo la Q (como QORVEX Manager) */
 .sidelogo .qxq{display:none;height:34px;width:auto;max-width:52px;object-fit:contain;object-position:center}
 .side.mini .usr .out.tema{font-size:13px}.side.mini .usr .out.tema::before{content:none}
 .side.mini .sidelogo .qxlogo{display:none}.side.mini .sidelogo .qxq{display:block}
-/* V 1.12.1: usuario y tema en la barra superior, mismo esquema que QORVEX Motor */
+/* V 1.12.1: usuario y tema en la barra superior, mismo esquema que QORVEX Manager */
 .tb-r{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:10px}
 header.top #top{min-width:0}header.top #cinta:empty{display:none}
 /* V 1.17.0: el encargado del turno va junto al usuario, en la misma banda */
@@ -3088,7 +3088,7 @@ const QS = (() => {
 if (typeof module !== 'undefined') module.exports = QS;
 </script>
 <script>/* ===== QORVEX Surtido · Núcleo: carpeta, sesión, candado, datos ===== */
-const VERSION = '1.17.0';
+const VERSION = '1.17.1';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = n => (Math.round((+n || 0) * 100) / 100).toLocaleString('es-MX');
@@ -3400,7 +3400,7 @@ function iniciarLatido() {
 
 /* ---------- Arranque / compuerta ---------- */
 const app = () => $('#app');
-// V 1.12.1: las pantallas de acceso usan el mismo diseño que QORVEX Motor (foto del almacén + tarjeta QORVEX, tema claro / oscuro)
+// V 1.12.1: las pantallas de acceso usan el mismo diseño que QORVEX Manager (foto del almacén + tarjeta QORVEX, tema claro / oscuro)
 function qxlPagina(cuerpo) {
   const osc = document.documentElement.dataset.theme === 'dark';
   app().innerHTML = `<div class="qxl-page"><span class="qxl-chmark qx-cm"><img src="${LOGO_CH_VEC}" alt="CH Industrial Solutions"></span>
@@ -3416,7 +3416,7 @@ async function boot() {
   let h = null;
   if (DEMO) { FS.rootDir = await navigator.storage.getDirectory(); FS.dir = FS.rootDir; return abrirCarpeta(); }
   try { h = await IDB.get('dir'); } catch (e) { }
-  const intro = '<p>Primero conecta la carpeta compartida raíz <b>QORVEX</b>: ahí se validan los usuarios globales (los mismos de Motor y Mobile) y se abre automáticamente <b>Surtido ESC</b>.</p>';
+  const intro = '<p>Primero conecta la carpeta compartida raíz <b>QORVEX</b>: ahí se validan los usuarios globales (los mismos de Manager y Mobile) y se abre automáticamente <b>Surtido ESC</b>.</p>';
   if (h) {
     const p = await h.queryPermission({ mode: 'readwrite' });
     if (p === 'granted') { FS.rootDir = h; return abrirCarpeta(); }
@@ -3496,8 +3496,8 @@ function ayudaPass(id, capsId) {
   return { ocultar: () => ver(false) };
 }
 const quitaReadonly = el => { if (!el) return; const f = () => el.removeAttribute('readonly'); el.addEventListener('focus', f); el.addEventListener('pointerdown', f); };
-// Inicio de sesión y registro con el mismo diseño que QORVEX Motor (deslizador Iniciar sesión / Registrarse).
-// Registrarse crea una solicitud PENDIENTE en QORVEX/usuarios que aprueba un Admin; los usuarios son los mismos de Motor y Mobile.
+// Inicio de sesión y registro con el mismo diseño que QORVEX Manager (deslizador Iniciar sesión / Registrarse).
+// Registrarse crea una solicitud PENDIENTE en QORVEX/usuarios que aprueba un Admin; los usuarios son los mismos de Manager y Mobile.
 function pantallaLogin() {
   S.user = null; S.edit = false; S.editAud = false;
   const pg = qxlPagina(`<div class="qxl-sw" role="tablist"><span class="qxl-knob"></span><button type="button" class="on" data-p="0">Iniciar sesión</button><button type="button" data-p="1">Registrarse</button></div>
@@ -3513,7 +3513,7 @@ function pantallaLogin() {
       <p class="qxl-small">¿Olvidaste tu contraseña? Pide a un Supervisor / Admin que te asigne una nueva.</p>
     </form>
     <form class="qxl-pane" id="r-form" autocomplete="off" novalidate>
-      <h2>Crear cuenta</h2><p>Tu cuenta quedará pendiente hasta que un Supervisor / Admin la apruebe y te asigne rol. ¿Ya tienes cuenta en Motor o Mobile? Entra con ella y pide acceso a Surtido.</p>
+      <h2>Crear cuenta</h2><p>Tu cuenta quedará pendiente hasta que un Supervisor / Admin la apruebe y te asigne rol. ¿Ya tienes cuenta en Manager o Mobile? Entra con ella y pide acceso a Surtido.</p>
       <label>No. de empleado<input id="r-usr" maxlength="15" placeholder="Será tu usuario" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>
       <label>Nombre completo<input id="r-nom" maxlength="60" autocomplete="off"></label>
       <div class="qxl-2"><label>Contraseña<span class="pw-wrap">${campoPass('r-pw', 'Mín. 4')}</span></label><label>Confirmar<span class="pw-wrap">${campoPass('r-pw2')}</span></label></div>
@@ -3678,7 +3678,7 @@ const temaOscuro = () => document.documentElement.dataset.theme === 'dark';
 let _temaGiro = false;
 ACT.tema = () => { const d = !temaOscuro(); document.documentElement.dataset.theme = d ? 'dark' : 'light'; try { localStorage.setItem('qs-tema', d ? 'dark' : 'light'); } catch (e) { } _temaGiro = true; render(); };
 const ICO_NOV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
-// V 1.12.1: botón redondo de la barra superior, igual que QORVEX Motor (sol en tema oscuro, luna en tema claro: muestra a qué tema cambia)
+// V 1.12.1: botón redondo de la barra superior, igual que QORVEX Manager (sol en tema oscuro, luna en tema claro: muestra a qué tema cambia)
 function botonTema() {
   const o = temaOscuro(), cambio = o ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro', giro = _temaGiro; _temaGiro = false;
   return `<button type="button" class="qx-thb ${giro ? 'gira' : ''}" data-a="tema" title="${cambio}" aria-label="${cambio}"><svg class="sun" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="6.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M16 3.5v3.2M16 25.3v3.2M3.5 16h3.2M25.3 16h3.2M7.2 7.2l2.2 2.2M22.6 22.6l2.2 2.2M7.2 24.8l2.2-2.2M22.6 9.4l2.2-2.2"/></g></svg><svg class="moon" viewBox="0 0 32 32" aria-hidden="true"><path d="M19.5 6.5a10 10 0 1 0 6 16.9A11.5 11.5 0 0 1 19.5 6.5z" fill="currentColor"/><path d="M23 7.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="currentColor"/></svg></button>`;
@@ -3688,6 +3688,11 @@ function botonTema() {
    Al entrar, cada usuario ve una vez lo nuevo de las versiones que no ha visto (se recuerda en usuarios.json,
    campo verNov, así no le vuelve a salir en otro equipo). Al publicar una versión, agrega su entrada arriba. */
 const NOVEDADES = [
+  { v: '1.17.1', fecha: '2026-12-25', items: [
+    ['Usuarios que sí se guardan', 'En Configuración → Usuarios y permisos, el puesto, Activar/Desactivar y Cambiar contraseña se guardan en la cuenta QORVEX de la persona (la misma de Manager y Mobile). Antes el cambio se perdía al volver a entrar.'],
+    ['Tabla al día', 'La tabla de usuarios muestra a todas las personas con acceso a Surtido, incluidas las que se aprobaron o se dieron de alta desde QORVEX Manager.'],
+    ['Alta de usuarios', 'Agregar usuario crea la cuenta QORVEX con acceso a Surtido; si la persona ya tiene cuenta en Manager o Mobile, solo se le da el acceso a Surtido con el puesto elegido.'],
+  ] },
   { v: '1.17.0', fecha: '2026-12-25', items: [
     ['Historial de requerimientos', 'Todo lo que se pega con Ctrl+V en Surtido queda guardado en historial/requerimientos_AAAA-MM.txt, con quién lo pegó y su estado. Al confirmar se completa con la corrida y los folios.'],
     ['Consulta y exportación', 'En Historial → Requerimientos busca por ítem, línea, router, solicitante, folio o comentarios, y exporta a Excel (CSV) lo filtrado o todo el historial.'],
@@ -3729,16 +3734,16 @@ const NOVEDADES = [
     ['Dos líneas, cada una con su ubicación', 'La original y la alterna se registran por separado. La corrida de auditoría revisa la alterna como «folio-ALT» y, si no se transfirió, abre un caso «Ubicación alterna» en Discrepancias.'],
   ] },
   { v: '1.13.0', fecha: '2026-12-17', items: [
-    ['Respaldo diario de todo QORVEX', 'El primer programa que se abre en el día (Motor, Mobile o Surtido) guarda un .zip con todo el ecosistema: usuarios, configuración, capturas, Excel y Surtido. Se conservan 60 días.'],
+    ['Respaldo diario de todo QORVEX', 'El primer programa que se abre en el día (Manager, Mobile o Surtido) guarda un .zip con todo el ecosistema: usuarios, configuración, capturas, Excel y Surtido. Se conservan 60 días.'],
     ['Carpeta de respaldos', 'En Configuración → Respaldos el Admin master elige una carpeta fuera de QORVEX (por ejemplo, otra unidad o una USB). La carpeta se elige en cada computadora.'],
     ['Restaurar', 'Desde Configuración o desde la pantalla inicial de una carpeta vacía se restaura un respaldo completo. Antes se guarda un respaldo de cómo estaba.'],
     ['Empezar de cero', 'Solo el Admin master: borra la operación (tickets, corridas, capturas, folios) y conserva usuarios, configuración y catálogos. Antes de borrar se guarda un respaldo.'],
   ] },
   { v: '1.12.1', fecha: '2026-12-17', items: [
-    ['Nuevo inicio de sesión', 'La pantalla de entrada es la misma de QORVEX Motor: foto del almacén, logo QORVEX y las pestañas Iniciar sesión / Registrarse. Sigue el tema claro u oscuro.'],
-    ['Registrarse desde la misma pantalla', 'La pestaña Registrarse envía la solicitud; la cuenta queda pendiente hasta que un Supervisor / Admin la apruebe. El usuario y la contraseña son los mismos de Motor y Mobile.'],
-    ['Ver contraseña', 'Todos los campos de contraseña tienen un botón con un ojo para mostrarla u ocultarla (también en Motor y Mobile).'],
-    ['Usuario y tema arriba a la derecha', 'Como en Motor: tu nombre y puesto se ven en la barra superior, junto al botón redondo para cambiar entre tema claro y oscuro.'],
+    ['Nuevo inicio de sesión', 'La pantalla de entrada es la misma de QORVEX Manager: foto del almacén, logo QORVEX y las pestañas Iniciar sesión / Registrarse. Sigue el tema claro u oscuro.'],
+    ['Registrarse desde la misma pantalla', 'La pestaña Registrarse envía la solicitud; la cuenta queda pendiente hasta que un Supervisor / Admin la apruebe. El usuario y la contraseña son los mismos de Manager y Mobile.'],
+    ['Ver contraseña', 'Todos los campos de contraseña tienen un botón con un ojo para mostrarla u ocultarla (también en Manager y Mobile).'],
+    ['Usuario y tema arriba a la derecha', 'Como en Manager: tu nombre y puesto se ven en la barra superior, junto al botón redondo para cambiar entre tema claro y oscuro.'],
     ['Menú contraído', 'Al contraer el menú solo se ve la Q de QORVEX.'],
     ['Cambiar carpeta', 'En Configuración → Carpeta de trabajo, quien tenga permiso de configuración puede elegir otra carpeta raíz QORVEX. Se cierra la sesión y se entra otra vez en la carpeta nueva.']
   ] },
@@ -3828,7 +3833,7 @@ function renderTop() {
   el.innerHTML = `<h1>${TITULO[S.tab]}</h1><span class="pill ${S.edit || S.editAud ? '' : 'ro'}"><i></i>${estado}${quien ? ' · ' + quien : ''}</span>
   ${bOp}${bAud}
   <span class="d">${d.toLocaleDateString('es-MX', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })} · ${QS.hm(d)} · Turno ${esc(ta.turno.nombre)}</span>`;
-  // Usuario activo y botón de tema arriba a la derecha, mismo esquema que QORVEX Motor
+  // Usuario activo y botón de tema arriba a la derecha, mismo esquema que QORVEX Manager
   const tr = $('#tbr'); if (tr) tr.innerHTML = `<span class="qx-user" title="Usuario activo"><span class="ic" aria-hidden="true">👤</span><b>${esc(S.user.nombre)}</b><span class="rl">${S.user.rol === 'master' ? '👑 Admin master' : esc(ROLES[S.user.rol] || S.user.rol)}</span></span>${botonTema()}`;
 }
 setInterval(() => { if (S.user && $('#top')) renderTop(); }, 30000);
@@ -5185,7 +5190,7 @@ async function vDash3() {
 /* =================== CONFIGURACIÓN =================== */
 // V 1.12.1: Configuración → Carpeta de trabajo. Cambiar la carpeta cierra la sesión y pide entrar de nuevo en la carpeta nueva.
 const tarjetaCarpeta = () => `<div class="card" style="margin-bottom:14px"><h3>Carpeta de trabajo</h3><div class="row"><span class="sm">Raíz: <b>${esc((FS.rootDir && FS.rootDir.name) || 'QORVEX')}</b> · Operación: <b>${esc((FS.dir && FS.dir.name) || 'Surtido ESC')}</b></span><button class="btn right" data-a="cambiarCarpeta" ${esCfg() && !DEMO ? '' : 'disabled'}>Cambiar carpeta</button></div>
-  <p class="sm mut">Se elige la carpeta raíz compartida <b>QORVEX</b> (la misma de Motor y Mobile). El cambio aplica solo en esta computadora: se cierra la sesión y se entra otra vez con los usuarios de la carpeta nueva.</p></div>`;
+  <p class="sm mut">Se elige la carpeta raíz compartida <b>QORVEX</b> (la misma de Manager y Mobile). El cambio aplica solo en esta computadora: se cierra la sesión y se entra otra vez con los usuarios de la carpeta nueva.</p></div>`;
 ACT.cambiarCarpeta = async () => {
   if (!esCfg()) throw new Error('No tienes permiso para cambiar la carpeta.');
   if (!(await dlg({ titulo: 'Cambiar carpeta', msg: 'Se cerrará tu sesión y elegirás otra carpeta raíz QORVEX. En la carpeta nueva tendrás que iniciar sesión otra vez.', ok: 'Elegir carpeta' }))) return;
@@ -5264,10 +5269,58 @@ ACT.margPrueba = el => {
 };
 /* ---------- Usuarios y permisos (solo Admin master) ---------- */
 const etiquetaPerm = u => esMaster(u) ? '<span class="tag b">Todos</span>' : u.rol === 'montacarguista' ? '<span class="tag k">Sin acceso</span>' : Array.isArray(u.permisos) ? `<span class="tag o">Personalizados · ${permisosDe(u).length}</span>` : `<span class="tag k">Los de su puesto · ${permisosDe(u).length}</span>`;
+/* V 1.17.1: puesto, estado y contraseña viven en la cuenta central QORVEX (usuarios/cuentas/<USR>.json),
+   que es la que se lee al iniciar sesión. Aquí se escribe ahí y la tabla local se sincroniza con ella. */
+const centralOk = () => !DEMO && !!window.QXAuth && !!FS.rootDir;
+async function centralDe(u) {
+  if (!centralOk() || !u) return null;
+  try { return await window.QXAuth.getAccount(FS.rootDir, u.usuario); } catch (e) { return null; }
+}
+async function guardaSur(c, cambios) {
+  c.permisos = c.permisos || {}; c.permisos.surtido = { ...(c.permisos.surtido || {}), ...cambios };
+  await window.QXAuth.saveAccount(FS.rootDir, c);
+}
+async function crearCentral(usuario, nombre, pass, rol) {
+  const us = window.QXAuth.normUser(usuario);
+  if (!/^[A-Z0-9_-]{2,15}$/.test(us)) throw new Error('El usuario debe tener de 2 a 15 letras o números (sin espacios ni puntos).');
+  const ex = await window.QXAuth.getAccount(FS.rootDir, us);
+  if (ex) {
+    if (ex.rol_global === 'admin_master') throw new Error('Ese usuario es el 👑 Admin master de QORVEX.');
+    await guardaSur(ex, { estado: 'aprobado', rol }); return { cuenta: ex, existia: true };
+  }
+  const c = { usuario: us, nombre, password_hash: await window.QXAuth.hashPassword(us, pass), rol_global: 'usuario', estado_cuenta: 'activo', activo: true, must: false,
+    permisos: { surtido: { estado: 'aprobado', rol } }, creado: new Date().toISOString() };
+  await window.QXAuth.saveAccount(FS.rootDir, c); return { cuenta: c, existia: false };
+}
+/** Trae a S.usuarios las cuentas QORVEX con acceso a Surtido (nombre, puesto y estado). Devuelve true si algo cambió. */
+async function sincronizaCentral() {
+  if (!centralOk()) return false;
+  let cuentas; try { cuentas = await window.QXAuth.listAccounts(FS.rootDir); } catch (e) { return false; }
+  let cambio = false;
+  for (const c of cuentas) {
+    const p = (c.permisos && c.permisos.surtido) || null, mst = c.rol_global === 'admin_master';
+    let u = S.usuarios.find(x => String(x.usuario).toUpperCase() === c.usuario);
+    if (!mst && (!p || p.estado === 'pendiente')) continue;
+    const sinAcceso = !mst && p.estado === 'denegado';
+    if (sinAcceso && !p.rol) { // «Sin acceso» desde Manager: si estaba en la tabla, queda inactivo
+      if (u && u.activo !== false && u.rol !== 'montacarguista') { u.activo = false; u.central = true; cambio = true; }
+      continue;
+    }
+    const rol = mst ? 'master' : (ROLES[p.rol] ? p.rol : 'capturista');
+    const activo = rol === 'montacarguista' ? (u ? u.activo !== false : true) : (c.activo !== false && c.estado_cuenta !== 'suspendido' && !sinAcceso);
+    if (!u) { S.usuarios.push({ id: 'u_' + c.usuario, nombre: c.nombre || c.usuario, usuario: c.usuario, rol, activo, central: true, creado: nowIso() }); cambio = true; continue; }
+    if (u.nombre !== (c.nombre || u.nombre) || u.rol !== rol || (u.activo !== false) !== activo || !u.central) {
+      u.nombre = c.nombre || u.nombre; u.rol = rol; u.activo = activo; u.central = true; cambio = true;
+    }
+  }
+  if (cambio && tengo('op')) { try { await guardar('usuarios'); } catch (e) { console.warn(e); } }
+  return cambio;
+}
 ACT.surSolOk = async el => {
   soloAdmin();
   await window.QXAuth.aprobarSolicitud(FS.rootDir, el.dataset.f);
-  toast('Solicitud aprobada en OneDrive/QORVEX.'); renderTab();
+  await sincronizaCentral();
+  toast('Solicitud aprobada en OneDrive/QORVEX con el puesto Capturista. Cámbialo en la tabla si hace falta.'); renderTab();
 };
 ACT.surSolNo = async el => {
   soloAdmin();
@@ -5281,12 +5334,13 @@ function tarjetaUsuarios(e) {
       const sols = await window.QXAuth.listarSolicitudes(FS.rootDir);
       box.innerHTML = sols.length ? `<div class="note w" style="margin-bottom:10px"><b>Solicitudes pendientes globales (${sols.length}):</b><table class="t" style="margin-top:6px"><tr><th>Usuario</th><th>Nombre</th><th>Programa</th><th>Acción</th></tr>${sols.map(s => `<tr><td><b>${esc(s.usuario)}</b></td><td>${esc(s.nombre)}</td><td>${esc(s.programa_nombre || s.programa)}</td><td><button class="btn s p" data-a="surSolOk" data-f="${esc(s.file)}" ${e}>Aprobar</button> <button class="btn s" data-a="surSolNo" data-f="${esc(s.file)}" ${e}>Rechazar</button></td></tr>`).join('')}</table></div>` : '';
     } catch (ex) {}
+    if (await sincronizaCentral()) renderTab(); // V 1.17.1: aprobados o dados de alta desde Manager
   }, 30);
-  return `<div class="card"><h3>Usuarios <span class="tag k">${S.usuarios.length}</span></h3><div id="sur-sol-box"></div><div class="tw" style="max-height:380px"><table class="t"><tr><th>Nombre</th><th>Usuario</th><th>Puesto (rol)</th><th>Permisos</th><th>Estado</th><th></th></tr>${S.usuarios.map(u => `<tr><td class="b">${esc(u.nombre)}</td><td>${esc(u.usuario)}</td><td><select data-c="usrRol" data-u="${u.id}" ${e}>${Object.keys(ROLES).map(r => `<option value="${r}" ${u.rol === r ? 'selected' : ''}>${ROLES[r]}</option>`).join('')}</select></td>
+  return `<div class="card"><h3>Usuarios <span class="tag k">${S.usuarios.length}</span></h3><div id="sur-sol-box"></div><div class="tw" style="max-height:380px"><table class="t"><tr><th>Nombre</th><th>Usuario</th><th>Puesto (rol)</th><th>Permisos</th><th>Estado</th><th></th></tr>${S.usuarios.map(u => `<tr><td class="b">${esc(u.nombre)}</td><td>${esc(u.usuario)}${u.central ? ' <span class="tag b" title="Cuenta QORVEX: la misma de Manager y Mobile">QORVEX</span>' : ''}</td><td><select data-c="usrRol" data-u="${u.id}" ${e}>${Object.keys(ROLES).map(r => `<option value="${r}" ${u.rol === r ? 'selected' : ''}>${ROLES[r]}</option>`).join('')}</select></td>
   <td><div class="row" style="flex-wrap:nowrap">${etiquetaPerm(u)}${esMaster(u) || u.rol === 'montacarguista' ? '' : `<button class="btn s" data-a="usrPerm" data-u="${u.id}">${e ? 'Ver' : 'Editar'}</button>`}</div></td>
   <td>${u.activo === false ? '<span class="tag r">Inactivo</span>' : '<span class="tag g">Activo</span>'}</td><td><div class="row" style="flex-wrap:nowrap"><button class="btn s" data-a="usrAct" data-u="${u.id}" ${e}>${u.activo === false ? 'Activar' : 'Desactivar'}</button>${u.rol === 'montacarguista' ? '' : `<button class="btn s" data-a="usrPw" data-u="${u.id}" ${e}>Cambiar contraseña</button>`}</div></td></tr>`).join('')}</table></div>
   <div class="row" style="margin-top:10px"><input id="u-nom" placeholder="Nombre completo" ${e}><input id="u-usr" placeholder="Usuario" ${e}><input id="u-pw" type="password" placeholder="Contraseña o PIN" ${e}><select id="u-rol" ${e}>${Object.keys(ROLES).map(r => `<option value="${r}">${ROLES[r]}</option>`).join('')}</select><button class="btn p" data-a="usrAdd" ${e}>Agregar usuario</button></div>
-  <p class="sm mut"><b>Puesto</b> es el rol de la persona. <b>Permisos</b> es lo que puede hacer en el programa: por defecto los de su puesto (se editan abajo en «Permisos por puesto»); con «Editar» se le ajustan solo a esa persona sin cambiar su puesto, por ejemplo un supervisor que cubre como auditor. El <b>Admin master</b> siempre tiene todos. El <b>montacarguista</b> no entra al sistema; el supervisor puede darlo de alta o de baja en Seguimiento.<br><b>Contraseñas:</b> 8 caracteres o más, o un PIN de solo números con 6 dígitos o más. El <b>Admin master</b> necesita 8 caracteres o más combinando letras y números (sin símbolos ni espacios).</p></div>`;
+  <p class="sm mut"><b>Puesto</b> es el rol de la persona. <b>Permisos</b> es lo que puede hacer en el programa: por defecto los de su puesto (se editan abajo en «Permisos por puesto»); con «Editar» se le ajustan solo a esa persona sin cambiar su puesto, por ejemplo un supervisor que cubre como auditor. El <b>Admin master</b> siempre tiene todos. El <b>montacarguista</b> no entra al sistema; el supervisor puede darlo de alta o de baja en Seguimiento.<br>Las personas con etiqueta <b>QORVEX</b> usan la misma cuenta en Manager, Mobile y Surtido: su puesto en Surtido, Activar/Desactivar y la contraseña se guardan en esa cuenta.<br><b>Contraseñas:</b> 8 caracteres o más, o un PIN de solo números con 6 dígitos o más. El <b>Admin master</b> necesita 8 caracteres o más combinando letras y números (sin símbolos ni espacios).</p></div>`;
 }
 const PUESTOS_PERM = ['supervisor', 'capturista', 'auditor'];
 function casillasPerm(sel, pref, e) {
@@ -5367,29 +5421,72 @@ ACT.nlDel = async el => { soloCfg(); S.config.noLab.fechas.splice(+el.dataset.i3
 const usr = id => S.usuarios.find(u => u.id === id);
 const quedaAdmin = () => { if (!S.usuarios.some(u => ['administrador', 'master'].includes(u.rol) && u.activo !== false)) throw new Error('Debe quedar al menos un Admin master activo.'); };
 CHG.usrRol = async el => {
-  soloAdmin(); const u = usr(el.dataset.u), ant = u.rol, nuevo = el.value, prev = { salt: u.salt, hash: u.hash, alg: u.alg, it: u.it };
+  soloAdmin(); const u = usr(el.dataset.u), ant = u.rol, nuevo = el.value, prev = { salt: u.salt, hash: u.hash, alg: u.alg, it: u.it, usuario: u.usuario, activo: u.activo, central: u.central };
+  let c = null, nota = '';
   try {
     if (!ROLES[nuevo]) throw new Error('Rol no válido.');
     if (u.id === S.user.id) throw new Error('No puedes cambiar tu propio rol. Pídeselo a otro Admin master.');
+    c = await centralDe(u);
+    if (c && c.rol_global === 'admin_master') throw new Error(`${u.nombre} es el 👑 Admin master de QORVEX: su puesto no se cambia.`);
     u.rol = nuevo; quedaAdmin();
-    if (nuevo === 'montacarguista') Object.assign(u, { salt: '', hash: '', alg: '', it: 0 }); // sin acceso al sistema
-    else if (!u.hash || (nuevo === 'master' && ant !== 'master')) { // sin contraseña, o asciende a Admin master (su regla es más estricta)
+    if (c) { // V 1.17.1: el puesto se guarda en la cuenta QORVEX (es la que se lee al iniciar sesión)
+      await guardaSur(c, nuevo === 'montacarguista' ? { estado: 'denegado', rol: 'montacarguista' } : { estado: 'aprobado', rol: nuevo });
+      u.central = true; if (nuevo !== 'montacarguista') u.activo = true;
+    } else if (nuevo === 'montacarguista') Object.assign(u, { salt: '', hash: '', alg: '', it: 0 }); // sin acceso al sistema
+    else if (centralOk()) { // sin cuenta QORVEX (por ejemplo, un montacarguista que pasa a capturista): se le crea
+      const p = await pedirPassNueva(u, `${u.nombre} tendrá acceso al sistema como ${ROLES[nuevo]}.`);
+      if (!p) throw new Error('Cambio cancelado: el rol necesita contraseña.');
+      validaPass(p, nuevo);
+      const r = await crearCentral(u.usuario, u.nombre, p, nuevo); c = r.cuenta;
+      u.usuario = r.cuenta.usuario; u.central = true; u.activo = true; nota = ` · entra con el usuario ${u.usuario}`;
+    } else if (!u.hash || (nuevo === 'master' && ant !== 'master')) { // modo demo sin cuentas QORVEX
       const p = await pedirPassNueva(u, nuevo === 'master' && u.hash ? `${u.nombre} será Admin master: necesita una contraseña nueva con letras y números.` : `${u.nombre} tendrá acceso al sistema como ${ROLES[nuevo]}.`);
       if (!p) throw new Error('Cambio cancelado: el rol necesita contraseña.'); await fijarPass(u, p);
     }
-    await guardar('usuarios');
+    try { await guardar('usuarios'); } catch (e) { if (!c) throw e; } // con cuenta QORVEX el cambio ya quedó guardado
   } catch (e) { u.rol = ant; Object.assign(u, prev); renderTab(); throw e; }
-  await evento('USUARIO_ROL', u.usuario + ': ' + ant + ' → ' + u.rol); renderTab(); toast(`${u.nombre}: ${ROLES[u.rol]}`);
+  await evento('USUARIO_ROL', u.usuario + ': ' + ant + ' → ' + u.rol + (c ? ' (cuenta QORVEX)' : '')); renderTab(); toast(`${u.nombre}: ${ROLES[u.rol]}${nota}`);
 };
-ACT.usrAct = async el => { soloAdmin(); const u = usr(el.dataset.u); if (u.id === S.user.id) throw new Error('No puedes desactivar tu propia cuenta.'); u.activo = u.activo === false; try { quedaAdmin(); await guardar('usuarios'); } catch (e) { u.activo = !u.activo; renderTab(); throw e; } await evento(u.activo ? 'USUARIO_ACTIVADO' : 'USUARIO_DESACTIVADO', u.usuario); renderTab(); };
+ACT.usrAct = async el => {
+  soloAdmin(); const u = usr(el.dataset.u); if (u.id === S.user.id) throw new Error('No puedes desactivar tu propia cuenta.');
+  const c = u.rol === 'montacarguista' ? null : await centralDe(u);
+  if (c && c.rol_global === 'admin_master') throw new Error('El 👑 Admin master de QORVEX no se puede desactivar.');
+  u.activo = u.activo === false;
+  try {
+    quedaAdmin();
+    if (c) await guardaSur(c, { estado: u.activo ? 'aprobado' : 'denegado', rol: u.rol }); // V 1.17.1: solo su acceso a Surtido
+    try { await guardar('usuarios'); } catch (e) { if (!c) throw e; }
+  } catch (e) { u.activo = !u.activo; renderTab(); throw e; } await evento(u.activo ? 'USUARIO_ACTIVADO' : 'USUARIO_DESACTIVADO', u.usuario); renderTab(); };
 ACT.usrPw = async el => {
   soloAdmin(); const u = usr(el.dataset.u); if (u.rol === 'montacarguista') throw new Error('Los montacarguistas no tienen acceso al sistema.');
-  const p = await pedirPassNueva(u, 'Cambio de contraseña.'); if (p == null) return;
-  const prev = { salt: u.salt, hash: u.hash, alg: u.alg, it: u.it }; await fijarPass(u, p);
-  try { await guardar('usuarios'); } catch (e) { Object.assign(u, prev); throw e; }
-  limpiaFallos(u.usuario); await evento('USUARIO_PASS', u.usuario); toast('Contraseña actualizada.');
+  const c = await centralDe(u);
+  if (c && c.rol_global === 'admin_master' && u.id !== S.user.id) throw new Error('La contraseña del 👑 Admin master solo la cambia él mismo.');
+  const p = await pedirPassNueva(u, c ? 'Cambio de contraseña de su cuenta QORVEX: aplica también en Manager y Mobile.' : 'Cambio de contraseña.'); if (p == null) return;
+  if (c) { // V 1.17.1: la contraseña con la que se entra es la de la cuenta QORVEX
+    c.password_hash = await window.QXAuth.hashPassword(c.usuario, p); c.must = false; await window.QXAuth.saveAccount(FS.rootDir, c);
+  } else {
+    const prev = { salt: u.salt, hash: u.hash, alg: u.alg, it: u.it }; await fijarPass(u, p);
+    try { await guardar('usuarios'); } catch (e) { Object.assign(u, prev); throw e; }
+  }
+  limpiaFallos(u.usuario); limpiaFallos(String(u.usuario).toUpperCase()); await evento('USUARIO_PASS', u.usuario); toast('Contraseña actualizada.');
 };
-ACT.usrAdd = async () => { soloAdmin(); const u = await crearUsuario({ nombre: $('#u-nom').value, usuario: $('#u-usr').value, pass: $('#u-pw').value, rol: $('#u-rol').value }); try { await guardar('usuarios'); } catch (e) { S.usuarios.pop(); throw e; } await evento('USUARIO_ALTA', u.usuario + ' (' + u.rol + ')'); renderTab(); toast('Usuario agregado.'); };
+ACT.usrAdd = async () => {
+  soloAdmin(); const rol = $('#u-rol').value, nom = QS.norm($('#u-nom').value), pass = $('#u-pw').value;
+  if (rol === 'montacarguista' || !centralOk()) { // el montacarguista no entra al sistema: solo va en la tabla local
+    const u = await crearUsuario({ nombre: nom, usuario: $('#u-usr').value, pass, rol }); try { await guardar('usuarios'); } catch (e) { S.usuarios.pop(); throw e; }
+    await evento('USUARIO_ALTA', u.usuario + ' (' + u.rol + ')'); renderTab(); toast('Usuario agregado.'); return;
+  }
+  // V 1.17.1: la persona entra con su cuenta QORVEX; se crea, o si ya existe se le da acceso a Surtido
+  if (!nom) throw new Error('Nombre y usuario son obligatorios.'); if (!ROLES[rol]) throw new Error('Rol no válido.');
+  const us = window.QXAuth.normUser($('#u-usr').value);
+  if (S.usuarios.some(u => String(u.usuario).toUpperCase() === us && u.central)) throw new Error('Ese usuario ya está en la tabla.');
+  const ya = await window.QXAuth.getAccount(FS.rootDir, us);
+  if (!ya) validaPass(pass, rol);
+  const r = await crearCentral(us, nom, pass, rol);
+  await sincronizaCentral(); try { await guardar('usuarios'); } catch (e) { console.warn(e); }
+  await evento('USUARIO_ALTA', r.cuenta.usuario + ' (' + rol + ', cuenta QORVEX' + (r.existia ? ' existente' : ' nueva') + ')'); renderTab();
+  toast(r.existia ? `${r.cuenta.nombre} ya tenía cuenta QORVEX: se le dio acceso a Surtido como ${ROLES[rol]} (conserva su contraseña).` : 'Usuario agregado con cuenta QORVEX.');
+};
 ACT.fmtSave = async () => { soloCfg(); S.config.formato = QS.norm($('#hs-fmt').value); await guardar('config'); await evento('CONFIGURACION', 'Formato de hoja: ' + S.config.formato); renderTab(); toast('Número de formato guardado.'); };
 CHG.logoHoja = async el => { soloCfg(); if (!S.edit) throw new Error('Estás en modo lectura.'); const f = el.files[0], k = el.dataset.k; if (!f) return; const ext = (f.name.split('.').pop() || '').toLowerCase(); if (!LOGO_EXT.includes(ext)) throw new Error('Usa PNG, JPG o SVG.'); if (f.size > 1024 * 1024) throw new Error('La imagen pesa más de 1 MB.');
   for (const x of LOGO_EXT) { try { await FS.dir.removeEntry('logo_' + k + '.' + x); } catch (err) { } }
@@ -5424,7 +5521,7 @@ function abrirLegal() {
 }
 ACT.legal = () => abrirLegal();
 
-/* ---- Pantalla de carga con engrane (mismo diseño que QORVEX Motor) ---- */
+/* ---- Pantalla de carga con engrane (mismo diseño que QORVEX Manager) ---- */
 (function () {
   const ID = 'qxPortal';
   function gearPath(n = 12, ro = 96, ri = 80, rh = 58) {

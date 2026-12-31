@@ -389,4 +389,9 @@ table.seg td{padding:3px 8px;white-space:nowrap;font-size:12.5px;line-height:1.2
 @media(max-width:1100px){.dash-top{grid-template-columns:1fr}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nv:disabled{opacity:.4;cursor:not-allowed}
 .nv:disabled:hover{background:transparent}
+.qx-btn-off{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;flex:none;border:0;border-radius:10px;background:#DC2626;color:#fff;cursor:pointer;box-shadow:0 2px 8px rgba(220,38,38,.30);transition:background .15s,transform .1s}
+.qx-btn-off svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.qx-btn-off:hover{background:#B91C1C}
+.qx-btn-off:active{transform:scale(.95)}
+.qx-btn-off:focus-visible{outline:2px solid #FCA5A5;outline-offset:2px}
 
